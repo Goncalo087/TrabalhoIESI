@@ -1,0 +1,24 @@
+ID;Teste;Esperado;Obtido;Estado
+Q01;Ficha por variante;Consulta executada;4 linhas;OK SQLite
+Q02;Numerações por modelo;Consulta executada;60 linhas;OK SQLite
+Q03;Modelos por coleção;Consulta executada;20 linhas;OK SQLite
+Q04;Componentes por variante;Consulta executada;60 linhas;OK SQLite
+Q05;Consumo por material e unidade;Consulta executada;4 linhas;OK SQLite
+Q06;Variação de consumo;Consulta executada;20 linhas;OK SQLite
+Q07;Variantes sem estrutura;Consulta executada;0 linhas;OK SQLite
+Q08;Materiais sem utilização;Consulta executada;16 linhas;OK SQLite
+Q09;Componentes usados em vários modelos;Consulta executada;4 linhas;OK SQLite
+Q10;Modelos com três tamanhos;Consulta executada;20 linhas;OK SQLite
+Q11;Ficha comparativa;Consulta executada;3 linhas;OK SQLite
+Q12;Catálogo;Consulta executada;20 linhas;OK SQLite
+D-colecao;Contagem colecao;20;20;OK SQLite
+D-material;Contagem material;20;20;OK SQLite
+D-componente;Contagem componente;20;20;OK SQLite
+D-tamanho;Contagem tamanho;20;20;OK SQLite
+D-modelo;Contagem modelo;20;20;OK SQLite
+D-variante;Contagem variante;60;60;OK SQLite
+D-estrutura;Contagem estrutura;240;240;OK SQLite
+V19;Duplicado;Rejeitado;Rejeitado;OK SQLite
+V20;FK inválida;Rejeitado;Rejeitado;OK SQLite
+V21;Quantidade negativa;Rejeitado;Rejeitado;OK SQLite
+V22;Unidade inválida;Rejeitado;Rejeitado;OK SQLite

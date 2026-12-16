@@ -1,0 +1,16 @@
+CREATE DATABASE IF NOT EXISTS forma CHARACTER SET utf8mb4;
+USE forma;
+DROP TABLE IF EXISTS estrutura;
+DROP TABLE IF EXISTS variante;
+DROP TABLE IF EXISTS modelo;
+DROP TABLE IF EXISTS tamanho;
+DROP TABLE IF EXISTS componente;
+DROP TABLE IF EXISTS material;
+DROP TABLE IF EXISTS colecao;
+CREATE TABLE colecao(id INT PRIMARY KEY, nome VARCHAR(80) NOT NULL UNIQUE);
+CREATE TABLE material(id INT PRIMARY KEY, nome VARCHAR(80) NOT NULL UNIQUE);
+CREATE TABLE componente(id INT PRIMARY KEY, nome VARCHAR(80) NOT NULL UNIQUE);
+CREATE TABLE tamanho(id INT PRIMARY KEY, numero INT NOT NULL UNIQUE CHECK(numero BETWEEN 30 AND 49));
+CREATE TABLE modelo(id INT PRIMARY KEY, referencia VARCHAR(20) NOT NULL UNIQUE, nome VARCHAR(80) NOT NULL, colecao_id INT NOT NULL, FOREIGN KEY (colecao_id) REFERENCES colecao(id));
+CREATE TABLE variante(id INT PRIMARY KEY, modelo_id INT NOT NULL, tamanho_id INT NOT NULL, UNIQUE(modelo_id,tamanho_id), FOREIGN KEY (modelo_id) REFERENCES modelo(id), FOREIGN KEY (tamanho_id) REFERENCES tamanho(id));
+CREATE TABLE estrutura(id INT PRIMARY KEY, variante_id INT NOT NULL, componente_id INT NOT NULL, material_id INT NOT NULL, quantidade DECIMAL(8,3) NOT NULL CHECK(quantidade>0), unidade VARCHAR(8) NOT NULL CHECK(unidade IN ('par','m2','un')), UNIQUE(variante_id,componente_id), FOREIGN KEY (variante_id) REFERENCES variante(id), FOREIGN KEY (componente_id) REFERENCES componente(id), FOREIGN KEY (material_id) REFERENCES material(id));
